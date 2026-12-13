@@ -19,7 +19,7 @@ Use `pwarp` (`pip install puppet-warp`, imported as `import pwarp`) for elastic 
 2. **Map coordinates visually first**: Generate a labeled pixel-grid overlay (`work/<asset>_grid.png`) and inspect it before setting pin coordinates.
 3. **Anchor vs control pins**: Pin fixed bases/frames/borders tightly so surrounding edges never tear; drive only the moving tips/edges (flag corner, leaf tip, speaker cone, emblem, prop).
 4. **CPU performance recipe** *(verified on `i7-2670QM`)*:
-   - Keep `delta=64` (~150–200 vertices at `768px`, **~4–5× faster** than `delta=32`).
+   - Keep `delta=64` (~150-200 vertices at `768px`, **~4-5× faster** than `delta=32`).
    - Render frames in parallel with `multiprocessing.Pool` across CPU cores (~0.65 s/frame effective throughput).
    - Always render a 4-state `--preview` contact sheet first; launch the full frame batch only after visual verification.
 
@@ -27,5 +27,5 @@ Use `pwarp` (`pip install puppet-warp`, imported as `import pwarp`) for elastic 
 Prefer lightweight GPU-composited browser/canvas transforms over per-frame Python warping whenever possible:
 - **Cloth / Foliage / Banner Sway**: SVG `<feTurbulence>` + `<feDisplacementMap>` or GLSL UV sine wave anchored at `uv.y = 0`.
 - **Liquid / Heat Ripple**: GLSL radial sine/noise UV refraction driven by timeline `t` (`window.__timelines`, never `Date.now()`).
-- **Hover / Levitation**: Smooth vertical sine (`±6–10 px`) + `±1.5°` tilt (`power1.inOut`), synced to ground shadow scale (`0.96 ↔ 1.04`).
+- **Hover / Levitation**: Smooth vertical sine (`±6-10 px`) + `±1.5°` tilt (`power1.inOut`), synced to ground shadow scale (`0.96 ↔ 1.04`).
 - **Beat Recoil / Kinetic Pop**: Combine `zoom-pulse.tsx` / `camera-shake.tsx` (`vfx-sfx-pack`) with subtle shadow separation and `seamless-cuts` curves.

@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <a href="README.ru.md"><img src="https://img.shields.io/badge/Docs-🇷🇺_Русский-0f172a?style=for-the-badge&logoColor=white" alt="Russian Documentation"></a>
+  <a href="#-hybrid-execution-architecture"><img src="https://img.shields.io/badge/Architecture-Hybrid_Pipeline-0f172a?style=for-the-badge" alt="Architecture"></a>
   <a href="#-30-second-quickstart"><img src="https://img.shields.io/badge/Quickstart-30_Seconds-06b6d4?style=for-the-badge" alt="Quickstart"></a>
   <a href="https://github.com/jolds8888-blip/hybrid-vfx-skills/actions"><img src="https://img.shields.io/badge/CI-Skill_Lint_&_Compile-10b981?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge" alt="MIT License"></a>
@@ -29,11 +29,11 @@
 
 ## 🎯 Why This Repository Exists
 
-Most AI video toolkits assume you own an **RTX 4090** or unlimited API credits — and when coding agents hit a Python dependency mismatch or Colab timeout, they **burn 100k+ tokens looping on the exact same broken command**.
+Most AI video toolkits assume you own an **RTX 4090** or unlimited API credits - and when coding agents hit a Python dependency mismatch or Colab timeout, they **burn 100k+ tokens looping on the exact same broken command**.
 
 **`hybrid-vfx-skills`** packages two battle-tested systems into one open-source toolkit:
-1. **Universal Anti-Loop Guardrail (`two-strike-pivot`)** — stops AI coding agents after 2 consecutive failures/stalls, eliminates base64 binary bloat in tool calls, and enforces cheap 4-frame QA previews before batch rendering.
-2. **Split CPU + Colab MCP Pipeline** — engineered on a 2011 laptop (**Intel Core i7-2670QM, no dedicated GPU**) + free-tier **Google Colab T4** via MCP. Motion graphics focus strictly on **objects, logos, typography, depth parallax, and VFX**, avoiding uncanny AI/2D face deformation.
+1. **Universal Anti-Loop Guardrail (`two-strike-pivot`)** - stops AI coding agents after 2 consecutive failures/stalls, eliminates base64 binary bloat in tool calls, and enforces cheap 4-frame QA previews before batch rendering.
+2. **Split CPU + Colab MCP Pipeline** - engineered on a 2011 laptop (**Intel Core i7-2670QM, no dedicated GPU**) + free-tier **Google Colab T4** via MCP. Motion graphics focus strictly on **objects, logos, typography, depth parallax, and VFX**, avoiding uncanny AI/2D face deformation.
 
 ---
 
@@ -66,7 +66,7 @@ flowchart TD
     D --> E["🔌 Mandatory Kill-Switch\nruntime.unassign()"]
     C --> F["🔍 Contact-Sheet QA\n+ 2-Pass Loudnorm (-14 LUFS)"]
     E --> F
-    B -->|"❌ 2 Failures / Stall"| G["🔀 Two-Strike Pivot\nHalt Loop → Offer 2–3 Exits"]
+    B -->|"❌ 2 Failures / Stall"| G["🔀 Two-Strike Pivot\nHalt Loop → Offer 2-3 Exits"]
 ```
 
 ---
@@ -87,7 +87,7 @@ Every rule in `.github/skills/` was earned from measured failures and fixes:
 
 1. **Silent Token Corruption in Base64 Cells:** Asking an LLM to copy multi-kilobyte base64 blobs into a Colab cell drops individual characters across long lines. Always keep binary assets on disk and use Colab's left Files panel for drag-and-drop transfer.
 2. **The Uncanny Face Trap:** Wide-frame talking-head models break facial geometry when faces occupy a small portion of the frame, while local 2D mouth/jaw warps create rubbery artifacts. Moving the exact same `librosa` + `pwarp` physics to **logos, props, banners, foliage, and kinetic UI cards** delivers clean motion graphics locally on CPU.
-3. **Sunk-Cost Retry Loops:** Without an explicit circuit breaker, agents keep tweaking broken commands until context hits 100%. `two-strike-pivot` enforces a strict rule: **2 consecutive fails → 2-line root cause → 2–3 distinct alternative paths.**
+3. **Sunk-Cost Retry Loops:** Without an explicit circuit breaker, agents keep tweaking broken commands until context hits 100%. `two-strike-pivot` enforces a strict rule: **2 consecutive fails -> 2-line root cause -> 2-3 distinct alternative paths.**
 
 </details>
 
